@@ -8,10 +8,12 @@ const url = u => /^upload:/.test(u) ? uploads[u.slice(7)] || '' : /^(https?:|mai
 const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
 /* ---------- Small Markdown reader for posts ---------- */
-const inline = s => esc(s).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 2 ? `<code>${p.slice(1, -1)}</code>` : p
+// a backslash before a formatting sign shows the sign itself
+const hide = s => s.replace(/\\([\\*`[\]|#>.-])/g, (m, c) => String.fromCharCode(0xE000 + c.charCodeAt(0))), back = (s, k = '') => s.replace(/[\uE000-\uE07F]/g, c => k + esc(String.fromCharCode(c.charCodeAt(0) - 0xE000)));
+const inline = s => esc(hide(s)).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 2 ? `<code>${back(p.slice(1, -1), '\\')}</code>` : back(p
   .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, a, u) => url(u) ? `<img src="${url(u).replace(/&amp;amp;/g, '&amp;')}" alt="${a}" loading="lazy">` : a)
   .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, a, u) => url(u) ? `<a href="${url(u).replace(/&amp;amp;/g, '&amp;')}">${a}</a>` : a)
-  .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>')).join('');
+  .replace(/\*\*(.+?)\*\*(?!\*)/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>'))).join('');
 const markdown = src => {
   const out = []; let m;
   const L = String(src || '').replace(/\r/g, '').split('\n');
