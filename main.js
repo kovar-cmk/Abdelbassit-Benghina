@@ -176,7 +176,7 @@ const route = () => {
 const openAdmin = () => {
   if ($('#admin-js')) return;
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'admin.css'; document.head.append(l);
-  window.Portfolio = { live, uploads, markdown, slug, esc, units: Rack.names || [] };
+  window.Portfolio = { sendMail, form: FORM, live, uploads, markdown, slug, esc, units: Rack.names || [] };
   const s = document.createElement('script'); s.id = 'admin-js'; s.src = 'admin.js'; document.body.append(s);
 };
 
@@ -410,18 +410,31 @@ copy.addEventListener('click', async () => {
   setTimeout(() => copy.textContent = 'Copy', 2500);
 });
 const form = $('#form'), sent = $('#sent');
+// PASTE YOUR FREE WEB3FORMS KEY between the quotes after web3 (get it at web3forms.com). It is made to be public.
+// A key saved in the admin panel, under Contact form, is used first.
+// Without a key, the older EmailJS codes are used.
+const FORM = { web3: '', service: 'service_nm7kw5h', template: 'template_gm9t8qj', key: '52432ba6-e721-43bd-a6a3-572a0f8b62ce' };
+const sendMail = async (f, name, email, message) => {
+  const web3 = (f.web3 || FORM.web3).trim(), who = web3 ? 'Web3Forms' : 'EmailJS';
+  let r;
+  try {
+    r = await fetch(web3 ? 'https://api.web3forms.com/submit' : 'https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(web3 ? { access_key: web3, subject: `Website message from ${name}`, from_name: name, name, email, message }
+        : { service_id: f.service, template_id: f.template, user_id: f.key, template_params: { from_name: name, from_email: email, reply_to: email, name, email, message } }) });
+  } catch { throw Error(`${who} could not be reached. An ad blocker or the network may be stopping it.`); }
+  const text = await r.text(); let j = {}; try { j = JSON.parse(text); } catch {}
+  if (!r.ok || (web3 && !j.success)) throw Error(`${who} answered ${r.status}: ${(j.message || j.body?.message || text).slice(0, 300)}`);
+  return who;
+};
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  const btn = $('.btn', form); btn.disabled = true; sent.textContent = 'Sending...';
-  try {
-    const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ service_id: 'service_nm7kw5h', template_id: 'template_gm9t8qj', user_id: 'Pb7k6IguYw7JGM-ls',
-        template_params: { from_name: $('#name').value, from_email: $('#email').value, message: $('#message').value } })
-    });
-    if (!r.ok) throw 0;
-    form.reset(); sent.textContent = 'Message sent.';
-  } catch { sent.textContent = `The message didn't send. Email me at ${MAIL} instead.`; }
+  const btn = $('.btn', form), [n, m, t] = ['#name', '#email', '#message'].map(x => $(x).value); btn.disabled = true; sent.textContent = 'Sending...';
+  try { await sendMail({ ...FORM, ...C.form }, n, m, t); form.reset(); sent.textContent = 'Message sent.'; }
+  catch (x) {
+    console.warn('Contact form:', x.message);
+    sent.innerHTML = 'The form is not working right now. Your message is still here: <a>send it from your email app</a>.';
+    $('a', sent).href = `mailto:${MAIL}?subject=${encodeURIComponent('Message from ' + n)}&body=${encodeURIComponent(t + '\n\n' + n + '\n' + m)}`;
+  }
   btn.disabled = false;
 });
 
