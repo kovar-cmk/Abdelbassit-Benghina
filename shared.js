@@ -18,12 +18,19 @@ const markdown = src => {
   for (let i = 0; i < L.length;) {
     if (/^```/.test(L[i])) { const b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out.push(`<pre tabindex="0"><code>${esc(b.join('\n'))}</code></pre>`); continue; }
     if (!L[i].trim()) { i++; continue; }
+    if (/^(-{3,}|\*{3,})\s*$/.test(L[i])) { out.push('<hr>'); i++; continue; }
+    if ((m = L[i].trim().match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"(.*)")?\)$/)) && url(m[2])) { out.push(`<figure><img src="${url(m[2])}" alt="${esc(m[1])}" loading="lazy">${m[3] ? `<figcaption>${inline(m[3])}</figcaption>` : ''}</figure>`); i++; continue; }
+    if (/^\|.*\|\s*$/.test(L[i]) && /^\|[\s:|-]+\|\s*$/.test(L[i + 1] || '')) {
+      const cells = r => r.trim().slice(1, -1).split(/(?<!\\)\|/).map(c => inline(c.trim().replace(/\\\|/g, '|'))), head = cells(L[i]), rows = []; i += 2;
+      while (i < L.length && /^\|.*\|\s*$/.test(L[i])) rows.push(cells(L[i++]));
+      out.push(`<div class="table" tabindex="0"><table><thead><tr>${head.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue;
+    }
     if (m = L[i].match(/^(#{1,3})\s+(.*)/)) { const h = m[1].length > 2 ? 3 : 2; out.push(`<h${h}>${inline(m[2])}</h${h}>`); i++; continue; }
     const block = (re, tag, wrap) => { const b = []; while (i < L.length && re.test(L[i])) b.push(L[i++].replace(re, '')); out.push(wrap ? `<${tag}>${b.map(x => `<li>${inline(x)}</li>`).join('')}</${tag}>` : `<${tag}>${inline(b.join(' '))}</${tag}>`); };
     if (/^[-*]\s+/.test(L[i])) { block(/^[-*]\s+/, 'ul', 1); continue; }
     if (/^\d+\.\s+/.test(L[i])) { block(/^\d+\.\s+/, 'ol', 1); continue; }
     if (/^>\s?/.test(L[i])) { block(/^>\s?/, 'blockquote'); continue; }
-    const b = []; while (i < L.length && L[i].trim() && !/^(```|#{1,3}\s|[-*]\s|\d+\.\s|>)/.test(L[i])) b.push(L[i++]);
+    const b = []; while (i < L.length && L[i].trim() && !/^(```|#{1,3}\s|[-*]\s|\d+\.\s|>|\||!\[|-{3,}\s*$)/.test(L[i])) b.push(L[i++]);
     if (!b.length) b.push(L[i++]);
     out.push(`<p>${inline(b.join(' '))}</p>`);
   }

@@ -204,12 +204,17 @@ summary{cursor:pointer;font-weight:650;min-height:32px}details p{margin-top:6px}
 .posts a:hover{background:var(--deep)}
 .posts b{font-size:23px;line-height:1.25}.posts span{color:var(--soft)}.posts p{grid-column:2}
 .empty{background:var(--panel);border:1px solid var(--line);padding:28px;display:grid;gap:16px;justify-items:start}
-.post{max-width:780px;margin:0 auto;background:var(--panel);border:1px solid var(--line);padding:clamp(18px,4vw,52px)}
+.post{max-width:780px;margin:0 auto;background:var(--panel);border:1px solid var(--line);--pad:clamp(18px,4vw,52px);padding:var(--pad)}
 .post h1{font-size:clamp(38px,4.6vw,66px);font-stretch:76%;line-height:1;margin:14px 0 10px}
 .post .body{display:grid;gap:18px;margin-top:26px;line-height:1.65}
 .post .body>*{min-width:0}.post .body p,.post .body li{max-width:66ch}
 .post h2{font-size:32px;font-stretch:80%;margin-top:14px}.post h3{font-size:22px}
-.post img{max-width:100%;height:auto}.post ul{list-style:disc;padding-left:22px}.post ol{padding-left:24px}
+.post img{max-width:100%;height:auto}
+.post .cover{display:block;width:calc(100% + 2*var(--pad));max-width:none;margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 26px;aspect-ratio:1.91;object-fit:cover}
+.by{display:flex;align-items:center;gap:14px;line-height:1.4}.by i{flex:none;width:56px;height:56px;border-radius:50%;background:var(--deep) url(assets/photo.webp) 50% 6%/210%;border:2px solid var(--a)}
+.post figure{margin:6px 0}.post figure img{display:block;margin:0 auto}.post figcaption{margin-top:8px;text-align:center;font-size:16px;color:var(--soft)}
+.post hr{width:100%;border:0;border-top:1px solid var(--line);margin:8px 0}
+.table{overflow-x:auto}.table table{border-collapse:collapse;min-width:100%;font-size:16px;line-height:1.45}.table td,.table th{border:1px solid var(--line);padding:9px 13px;text-align:left;vertical-align:top}.table th{background:var(--deep)}.post ul{list-style:disc;padding-left:22px}.post ol{padding-left:24px}
 .post pre{background:var(--bg);border:1px solid var(--line);padding:16px;overflow-x:auto;font-size:15px}
 .post :not(pre)>code{background:var(--bg);padding:2px 6px}.post blockquote{border-left:4px solid var(--a);padding-left:18px}
 

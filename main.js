@@ -90,7 +90,8 @@ let kind = '';
 const minutes = t => Math.max(1, Math.round(String(t || '').split(/\s+/).length / 200));
 const showBlog = id => {
   const p = id && posts.find(x => (x.slug || slug(x.title)) === id), L = posts.filter(x => !kind || x.type === kind);
-  $('#blog-box').innerHTML = p ? `<article class="post"><a href="#blog">All posts</a><h1 tabindex="-1">${esc(p.title)}</h1><p class="meta">${esc(p.type)}, ${day(p.date)}, ${minutes(p.body)} min read</p><div class="body">${url(p.image) ? `<img src="${url(p.image)}" alt="">` : ''}${markdown(p.body)}</div></article>`
+  $('#blog-box').innerHTML = p ? `<article class="post">${url(p.image) ? `<img class="cover" src="${url(p.image)}" alt="">` : ''}<a href="#blog">All posts</a><h1 tabindex="-1">${esc(p.title)}</h1>
+      <div class="by"><i aria-hidden="true"></i><p><b>${esc(P.name)}</b><br><span class="meta">${esc(p.type)}, ${day(p.date)}, ${minutes(p.body)} min read</span></p></div><div class="body">${markdown(p.body)}</div></article>`
     : `<div class="top"><h1 tabindex="-1">Blog</h1><p>Articles, research and walkthroughs from my work in networks and security.</p></div>
       <div class="tabs" role="group" aria-label="Filter posts">${['', ...TYPES].map(t => `<button type="button" data-kind="${t}" aria-pressed="${t === kind}">${t ? PLURAL[t] : 'All'}</button>`).join('')}</div>` +
       (L.length ? `<div class="posts">${L.map(x => `<a href="#post-${esc(x.slug || slug(x.title))}"><span>${esc(x.type)}<br>${day(x.date)}</span><b>${esc(x.title)}</b><p>${esc(x.summary)}</p></a>`).join('')}</div>`

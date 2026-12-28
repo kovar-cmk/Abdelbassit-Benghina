@@ -14,7 +14,7 @@ const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOff
 /* ---------- What can be edited ---------- */
 const SCHEMA = {
   posts: { name: 'Blog posts', one: 'post', label: x => x.title, sub: x => (x.type || 'Post') + ', ' + (x.draft ? 'draft' : 'published') + ', ' + (x.date || 'no date'), make: () => ({ title: '', slug: '', type: 'Article', date: today(), draft: true, summary: '', image: '', body: '' }),
-    fields: [['title', 'Title'], ['type', 'Kind of post', 'select', [['Article', 'Article'], ['Research', 'Research'], ['Walkthrough', 'Walkthrough']]], ['date', 'Date', 'date'], ['summary', 'Summary for the blog page', 'area', 2], ['image', 'Top image (optional)', 'image'], ['body', 'Text', 'markdown'], ['draft', 'Draft: do not show it on the site (the text can still be found in your public repository)', 'check']] },
+    fields: [['title', 'Title'], ['type', 'Kind of post', 'select', [['Article', 'Article'], ['Research', 'Research'], ['Walkthrough', 'Walkthrough']]], ['date', 'Date', 'date'], ['summary', 'Summary for the blog page', 'area', 2], ['image', 'Cover picture, shown above the title (optional)', 'image'], ['body', 'Text', 'markdown'], ['draft', 'Draft: do not show it on the site (the text can still be found in your public repository)', 'check']] },
   certs: { name: 'Certifications', one: 'certificate', label: x => x.title, sub: x => `${x.issuer}, ${x.date}`, make: () => ({ short: '', title: '', issuer: '', date: '', detail: '', image: '', pdf: '' }),
     fields: [['title', 'Name'], ['issuer', 'Issued by'], ['date', 'Date, as shown'], ['detail', 'Details', 'area', 3], ['image', 'Picture of the certificate', 'image'], ['pdf', 'PDF (optional)', 'pdf']] },
   projects: { name: 'Projects', one: 'project', label: x => x.title, sub: x => (x.side === 'red' ? 'Red side' : 'Blue side') + ', ' + x.unit, make: () => ({ side: 'blue', unit: units[0] || '', title: '', text: '', proof: '', proofText: '', tools: '' }),
@@ -56,7 +56,7 @@ const field = (o, [k, label, type = 'text', extra], i) => {
   if (type === 'check') return `<label class="check"><input type="checkbox" ${a} ${v ? 'checked' : ''}> ${label}</label>`;
   const l = `<label for="${id}">${label}</label>`;
   if (type === 'area') return `<div>${l}<textarea ${a} rows="${extra}">${esc(v)}</textarea></div>`;
-  if (type === 'markdown') return `<div class="md"><div>${l}<textarea ${a} rows="18">${esc(v)}</textarea><p class="hint">## heading, **bold**, *italic*, \`code\`, [link](https://...), - list, > quote, \`\`\` for a code block</p><label class="btn line up">Add an image to the text<input type="file" accept="image/*" data-insert="${i}"></label></div><div><b>Preview</b><div class="post"><div class="body" id="md-out">${show(v)}</div></div></div></div>`;
+  if (type === 'markdown') return `<div class="md"><div>${l}<textarea ${a} rows="18">${esc(v)}</textarea><p class="hint">You can paste a finished article here, for example from LinkedIn or Word: headings, lists, links, quotes and tables are kept.</p><p class="hint">By hand: ## heading, **bold**, *italic*, \`code\`, [link](https://...), - list, > quote, --- line, \`\`\` for a code block. For a caption under a picture, write it in quotes after the address: ![What it shows](address "Caption")</p><label class="btn line up">Add an image to the text<input type="file" accept="image/*" data-insert="${i}"></label></div><div><b>Preview</b><div class="post"><div class="body" id="md-out">${show(v)}</div></div></div></div>`;
   if (type === 'select') return `<div>${l}<select ${a}>${extra.map(([x, t]) => `<option value="${esc(x)}" ${x === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
   if (type === 'flag') return `<div>${l}<input ${a} data-flag placeholder="${v ? 'A flag is set. Type a new one to replace it.' : 'kovar{your_flag}'}" autocomplete="off"><p class="hint">Only a SHA-256 fingerprint is saved, so visitors can't read the flag in the page.</p></div>`;
   if (type === 'image' || type === 'pdf' || type === 'file') {
@@ -93,6 +93,50 @@ const take = async (f, kind) => {
   if (kind === 'pdf' && f.type !== 'application/pdf') throw Error('Choose a PDF file.');
   return (await read(f)).replace(/^data:([^;,]*)/, (m, t) => `data:${t || 'application/octet-stream'};name=${encodeURIComponent(slug(f.name.replace(/\.[^.]*$/, '')) + (f.name.match(/\.[a-z0-9]{1,8}$/i)?.[0].toLowerCase() || ''))}`);
 };
+
+/* ---------- Pasting a finished article keeps its layout ---------- */
+const toMarkdown = html => {
+  const doc = new DOMParser().parseFromString(html, 'text/html'); let pics = 0; // parsed only, never shown
+  doc.querySelectorAll('script,style,meta,title,button,svg,noscript').forEach(n => n.remove());
+  if (!doc.querySelector('h1,h2,h3,h4,ul,ol,blockquote,table,img,p+p,p a,p b,p strong')) return null;
+  const wrap = (t, m) => t.trim() ? t.replace(/^(\s*)([\s\S]*?)(\s*)$/, `$1${m}$2${m}$3`) : t;
+  const text = (n, plain) => [...n.childNodes].map(c => {
+    if (c.nodeType === 3) return c.data.replace(/\s+/g, ' '); if (c.nodeType !== 1) return '';
+    const t = c.tagName, s = c.getAttribute('style') || '', x = text(c, plain); if (t === 'BR') return '\n'; if (t === 'IMG') { pics++; return ''; }
+    if (plain) return x; if (t === 'CODE') return '`' + c.textContent + '`';
+    if (t === 'A') { const h = c.getAttribute('href') || ''; return /^(https?:|mailto:)/i.test(h) && x.trim() ? `[${x.trim()}](${h.replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/\s/g, '%20')})` : x; }
+    if (/^(B|STRONG)$/.test(t) && !/font-weight:\s*(normal|400)/.test(s) || t === 'SPAN' && /font-weight:\s*(bold|[6-9]00)/.test(s)) return x.includes('**') ? x : wrap(x, '**');
+    if (/^(I|EM)$/.test(t)) return wrap(x, '*'); return x;
+  }).join('');
+  const BLOCK = 'H1,H2,H3,H4,H5,H6,P,UL,OL,LI,BLOCKQUOTE,PRE,TABLE,FIGURE,DIV,SECTION,ARTICLE,HR,IMG', out = []; let run = '';
+  const tidy = t => t.split('\n').map(x => x.trim()).filter(Boolean).join('\n\n'), end = () => { if (run.trim()) out.push(tidy(run)); run = ''; };
+  const image = n => { pics++; end(); out.push(`(Picture ${pics}: add it here${n.alt ? ', ' + n.alt.replace(/\s+/g, ' ') : ''})`); };
+  const list = (n, o) => [...n.children].filter(x => x.tagName === 'LI').flatMap((li, i) => { const c = li.cloneNode(true); c.querySelectorAll('ul,ol').forEach(x => x.remove()); const t = text(c).replace(/\s+/g, ' ').trim(); return [t && (o ? `${i + 1}. ` : '- ') + t, ...[...li.querySelectorAll(':scope>ul,:scope>ol')].map(x => list(x))].filter(Boolean); }).join('\n');
+  const walk = n => { for (const c of n.childNodes) {
+    const t = c.tagName || '';
+    if (/^H[1-6]$/.test(t)) { end(); const x = text(c, true).replace(/\s+/g, ' ').trim(); if (x) out.push((t > 'H2' ? '### ' : '## ') + x); c.querySelectorAll('img').forEach(image); }
+    else if (t === 'UL' || t === 'OL') { end(); out.push(list(c, t === 'OL')); }
+    else if (t === 'BLOCKQUOTE') { end(); out.push('> ' + text(c).replace(/\s+/g, ' ').trim()); }
+    else if (t === 'PRE') { end(); out.push('```\n' + c.textContent.replace(/\n+$/, '') + '\n```'); }
+    else if (t === 'HR') { end(); out.push('---'); }
+    else if (t === 'IMG') image(c);
+    else if (t === 'FIGCAPTION') { end(); const x = text(c).trim(); if (x) out.push('*' + x.replace(/\*/g, '') + '*'); }
+    else if (t === 'TABLE') { end(); const r = [...c.rows].map(r => '| ' + [...r.cells].map(x => text(x).replace(/\s+/g, ' ').trim().replace(/\|/g, '\\|')).join(' | ') + ' |'); if (r.length) { r.splice(1, 0, '|' + ' --- |'.repeat(c.rows[0].cells.length)); out.push(r.join('\n')); } }
+    else if (c.nodeType === 1 && c.querySelector(BLOCK)) { end(); walk(c); end(); }
+    else if (/^(P|DIV|SECTION|ARTICLE|LI|FIGURE)$/.test(t)) { end(); run = text(c); end(); }
+    else { const h = document.createElement('i'); h.append(c.cloneNode(true)); run += text(h); }
+  } };
+  walk(doc.body); end(); return { md: out.filter(x => x.trim()).join('\n\n'), pics };
+};
+const insert = (a, t) => { a.focus(); if (!document.execCommand('insertText', false, t)) { a.setRangeText(t, a.selectionStart, a.selectionEnd, 'end'); a.dispatchEvent(new Event('input', { bubbles: true })); } };
+box.addEventListener('paste', async e => {
+  const a = e.target; if (a.id !== 'f-body') return;
+  const html = e.clipboardData.getData('text/html'), f = [...e.clipboardData.files].find(x => x.type.startsWith('image/'));
+  if (f && !e.clipboardData.getData('text/plain')) { e.preventDefault(); try { const n = Date.now().toString(36); (draft._uploads ||= {})[n] = uploads[n] = await picture(f); insert(a, `\n\n![Describe the picture](upload:${n})\n\n`); } catch (x) { say(x.message || 'That picture could not be read.'); } return; }
+  const r = html && toMarkdown(html); if (!r?.md) return;
+  e.preventDefault(); insert(a, r.md);
+  say(r.pics ? `Pasted with its layout. ${r.pics === 1 ? 'One picture was' : r.pics + ' pictures were'} not copied. Look for "(Picture 1: add it here)" in the text and replace each note with your own file.` : 'Pasted with its layout.');
+});
 
 /* ---------- Editing ---------- */
 box.addEventListener('input', async e => {
@@ -165,7 +209,7 @@ const publish = async () => {
       const n = m[2] ? decodeURIComponent(m[2]) : '', stem = (n.replace(/\.[^.]*$/, '') || 'image'), ext = n.match(/\.([a-z0-9]+)$/)?.[1] || EXT[m[1]] || 'bin';
       const p = `assets/uploads/${stem}-${Date.now().toString(36)}${files.length}.${ext}`; files.push([p, m[3]]); seen.set(d, p); return p;
     };
-    for (const k in SCHEMA) for (const o of SCHEMA[k].single ? [next[k]] : next[k]) for (const f in o) if (typeof o[f] === 'string') o[f] = o[f].startsWith('data:') ? store(o[f]) : k === 'posts' && f === 'body' ? o[f].replace(/\]\(upload:([a-z0-9]+)\)/g, (m, n) => draft._uploads?.[n] ? `](${store(draft._uploads[n])})` : '](#)') : o[f];
+    for (const k in SCHEMA) for (const o of SCHEMA[k].single ? [next[k]] : next[k]) for (const f in o) if (typeof o[f] === 'string') o[f] = o[f].startsWith('data:') ? store(o[f]) : k === 'posts' && f === 'body' ? o[f].replace(/\]\(upload:([a-z0-9]+)/g, (m, n) => draft._uploads?.[n] ? `](${store(draft._uploads[n])}` : '](#') : o[f];
     delete next._uploads;
     const tree = [];
     for (const [p, c] of files) { say(`Uploading file ${tree.length + 1} of ${files.length}...`); tree.push({ path: path(p), mode: '100644', type: 'blob', sha: (await api('git/blobs', { method: 'POST', body: JSON.stringify({ content: c, encoding: 'base64' }) })).sha }); }
