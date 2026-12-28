@@ -182,7 +182,7 @@
    "place": "University of M'Sila"
   },
   {
-   "title": "Baccalaureate, electrical engineering",
+   "title": "Baccalaureate, electrical ",
    "place": "Ziri Ben Menad High School"
   },
   {
@@ -190,8 +190,8 @@
    "place": "Pre-Security and Junior Penetration Tester paths"
   },
   {
-   "title": "CCNP Data Center",
-   "place": "Preparing for the exam"
+   "title": "CCNP Data Center - AI Infrastructure",
+   "place": "Preparing for the exam - In Progress"
   }
  ],
  "skills": [
@@ -367,5 +367,11 @@
    "position": "",
    "logo": ""
   }
- ]
+ ],
+ "form": {
+  "web3": "52432ba6-e721-43bd-a6a3-572a0f8b62ce",
+  "service": "service_nm7kw5h",
+  "template": "template_gm9t8qj",
+  "key": "Pb7k6IguYw7JGM-ls"
+ }
 }
