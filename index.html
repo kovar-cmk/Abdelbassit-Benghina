@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-side="red">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com https://api.emailjs.com; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdelbasset Benghina, network engineer and SOC analyst</title>
+<meta name="description" content="Red pill or blue pill? The portfolio of Abdelbasset Benghina, network engineer, SOC analyst and CTF challenge writer.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/red.png">
+<link rel="preload" href="assets/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/content.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="rack" aria-hidden="true"></canvas>
+<div class="sweep" aria-hidden="true"></div>
+<p class="note" id="note" hidden></p>
+
+<header>
+  <a class="me" href="#home" data-t="name">Abdelbasset Benghina</a>
+  <nav aria-label="Pages">
+    <a href="#about">About</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#projects">Projects</a>
+    <a href="#labs">Labs</a>
+    <a href="#companies">Companies</a>
+    <a href="#blog">Blog</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="swap" data-swap type="button"><span class="pill"></span><span data-other>Take the blue pill</span></button>
+</header>
+
+<main>
+<section class="view home" data-view="home">
+  <div class="half r"></div><div class="half b"></div>
+  <div class="picks">
+    <button class="pick red" type="button" data-pick="red"><span class="pill big"></span><b>Red pill</b><span>See how I break in</span></button>
+    <button class="pick blue" type="button" data-pick="blue"><span class="pill big"></span><b>Blue pill</b><span>See how I keep attackers out</span></button>
+  </div>
+  <div class="mid">
+    <h1 data-t="name">Abdelbasset Benghina</h1><p class="role" data-t="role">Network engineer and SOC analyst</p>
+    <div class="bubble"><img src="assets/photo.webp" width="980" height="1202" alt="Portrait photo of Abdelbasset Benghina"></div>
+    <div id="term-home"></div>
+  </div>
+</section>
+
+<section class="view about" data-view="about" hidden>
+  <div class="copy">
+    <h1><span data-only="red">I break in</span><span data-only="blue">I keep watch</span></h1>
+    <p class="lead" data-only="red" data-t="leadRed"></p><p class="lead" data-only="blue" data-t="leadBlue"></p>
+    <ul class="facts" id="stats"></ul>
+    <p class="row"><a class="btn" href="#labs">See my labs</a><a class="btn line" href="#resume">Read my resume</a></p>
+  </div>
+  <div class="toon"><img data-only="red" src="assets/red.png" width="90" height="82" alt="Pixel art portrait of Abdelbasset in a dark hood, lit in red"><img data-only="blue" src="assets/blue.png" width="90" height="82" alt="Pixel art portrait of Abdelbasset wearing a headset, lit in blue"><img class="blink" src="assets/blink.png" width="90" height="82" alt=""></div>
+</section>
+
+<section class="view certs" data-view="certifications" hidden>
+  <div><h1>Certifications</h1><div class="queue" id="cert-list" role="group" aria-label="Certificates"></div></div>
+  <div id="cert" aria-live="polite"></div>
+</section>
+
+<section class="view projects" data-view="projects" hidden>
+  <div id="project" aria-live="polite"></div>
+  <div class="tabs" id="project-list" role="group" aria-label="Projects"></div>
+</section>
+
+<section class="view certs" data-view="labs" hidden>
+  <div><h1>Labs</h1><div class="queue" id="done-list" role="group" aria-label="Labs I have done"></div></div>
+  <div class="desk done" id="done" aria-live="polite"></div>
+</section>
+
+<section class="view companies" data-view="companies" hidden><h1>Companies</h1><div id="company-list"></div></section>
+
+<!-- Interactive demos. Not in the menu: open them from the terminal with "play". -->
+<section class="view labs" data-view="play" hidden>
+  <div class="tabs" id="lab-list" role="group" aria-label="Labs"></div>
+  <div class="lab" data-lab="attack" data-only="red">
+    <div class="top"><h1>Get past my SOC</h1><p>Five moves from the internet to the file server. Every move makes noise, and at 100% my SOC catches you. This is a simulation, and the target gave written permission.</p></div>
+    <div class="desk" id="heist"></div>
+  </div>
+  <div class="lab" data-lab="ctf" data-only="red">
+    <div class="top"><h1>Capture the flag</h1><p>I play CTFs on a team ranked in the global top 100 and write challenges for other players. Every flag looks like <code>kovar{some_words}</code>.</p></div>
+    <div class="desk split" id="flags"><div class="queue" role="group" aria-label="Challenges"></div><div class="case" id="chal"></div></div>
+  </div>
+  <div class="lab" data-lab="network" data-only="blue">
+    <div class="top"><h1>Fix my network</h1><p>The user at PC-20 can't open any files. Select a device to read its console, then apply the one fix that works.</p></div>
+    <div class="desk" id="fault">
+      <div class="topo" role="group" aria-label="Devices"></div>
+      <pre id="console" tabindex="0" aria-live="polite"></pre>
+      <div class="opts" role="group" aria-label="Possible fixes"></div>
+      <p class="verdict" id="fix-out" role="status"></p>
+    </div>
+  </div>
+  <div class="lab" data-lab="soc" data-only="blue">
+    <div class="top"><h1>Take my shift</h1><p>Five alerts are waiting. Read the evidence and decide. Some are attacks, and some only look like it.</p></div>
+    <div class="desk split" id="triage"><div class="queue" role="group" aria-label="Alert queue"></div><div class="case" id="case" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="view blog" data-view="blog" hidden><div id="blog-box"></div></section>
+
+<section class="view resume" data-view="resume" hidden>
+  <div class="top"><h1>Resume</h1><p class="row" id="cv"></p></div>
+  <div class="cols"><div id="jobs"></div><div id="side"></div></div>
+</section>
+
+<section class="view contact" data-view="contact" hidden>
+  <div class="copy">
+    <h1>Let's talk</h1>
+    <p class="lead" data-t="seeking"></p>
+    <form id="form">
+      <div class="two"><div><label for="name">Your name</label><input id="name" autocomplete="name" required></div><div><label for="email">Your email</label><input id="email" type="email" autocomplete="email" required></div></div>
+      <label for="message">Message</label><textarea id="message" rows="4" required></textarea>
+      <button class="btn" type="submit">Send message</button>
+      <p class="verdict" id="sent" role="status"></p>
+    </form>
+    <p class="mail"><a id="mail"></a> <button class="text" id="copy" type="button">Copy</button></p>
+    <ul class="links" id="links"></ul>
+  </div>
+  <div class="toon"><img data-only="red" src="assets/red.png" width="90" height="82" alt=""><img data-only="blue" src="assets/blue.png" width="90" height="82" alt=""><img class="blink" src="assets/blink.png" width="90" height="82" alt=""></div>
+</section>
+
+<section class="view admin" data-view="admin" hidden><div id="admin-box"></div></section>
+</main>
+
+<dialog id="zoom"><button class="btn" type="button">Close</button><img alt=""></dialog>
+<aside class="term" id="term" aria-label="Terminal guide">
+  <button class="term-bar" type="button" aria-expanded="false" aria-controls="term-body">Terminal</button>
+  <div class="term-body" id="term-body">
+    <div id="term-out" role="log" aria-live="polite" tabindex="0"></div>
+    <form id="term-form"><label for="term-in">visitor@abdelbasset:~$</label><input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></form>
+    <div class="term-keys" id="term-keys" role="group" aria-label="Suggested commands"></div>
+  </div>
+</aside>
+<script src="rack.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

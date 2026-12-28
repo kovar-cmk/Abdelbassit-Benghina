@@ -1,0 +1,371 @@
+{
+ "profile": {
+  "name": "Abdelbasset Benghina",
+  "role": "Network engineer and SOC analyst",
+  "email": "bassetben85@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/abdelbasset-benghina-512144124/",
+  "github": "https://github.com/kovar-cmk",
+  "x": "https://x.com/bassetbng",
+  "cv": "assets/Abdelbasset-Benghina-CV.pdf",
+  "leadRed": "I think like the attacker. I test web applications in authorized labs and bug bounty programs, play CTFs and write the challenges.",
+  "leadBlue": "I run the network and watch the logs. More than two years of enterprise network administration, now focused on SOC investigations and incident response.",
+  "seeking": "I'm looking for L2/L3 SOC, incident response and security operations work. I also take on network projects and write CTF challenges.",
+  "bio": "I'm a network engineer and SOC analyst from Algeria. I design, run and secure enterprise networks.\n\nFor more than two years I was the network administrator at Anderson Logistique, responsible for routing, switching, firewall policy and security monitoring. In 2026 I delivered a multi-site network for SARL EOAT Construction, from the wireless links to storage and access control.\n\nToday I focus on security operations: alert triage, log correlation, threat hunting and incident response. I also test web applications in authorized labs, play CTFs and write challenges."
+ },
+ "stats": [
+  {
+   "number": "3+",
+   "label": "years of experience"
+  },
+  {
+   "number": "5",
+   "label": "vulnerabilities found"
+  },
+  {
+   "number": "Top 100",
+   "label": "CTF team, worldwide"
+  }
+ ],
+ "certs": [
+  {
+   "short": "CCNA",
+   "title": "Cisco Certified Network Associate",
+   "issuer": "Cisco",
+   "date": "May 2022",
+   "detail": "Professional certification, exam 200-301. Valid from 17 May 2022 to 17 May 2025.",
+   "image": "assets/certs/ccna.webp",
+   "pdf": "assets/certs/ccna.pdf"
+  },
+  {
+   "short": "Threat hunting",
+   "title": "Level 1 Cyber Threat Hunting Training",
+   "issuer": "Active Countermeasures",
+   "date": "June 2024",
+   "detail": "Six-hour live training with Chris Brenton. Certificate of attendance.",
+   "image": "assets/certs/threat-hunting.webp",
+   "pdf": "assets/certs/threat-hunting.pdf"
+  },
+  {
+   "short": "ServiceNow",
+   "title": "ServiceNow Administrator",
+   "issuer": "HRD Trainings",
+   "date": "October 2023",
+   "detail": "Online training in administering the ServiceNow platform.",
+   "image": "assets/certs/servicenow-administrator.webp",
+   "pdf": "assets/certs/servicenow-administrator.pdf"
+  },
+  {
+   "short": "Network admin",
+   "title": "Become a Network Administrator",
+   "issuer": "LinkedIn Learning",
+   "date": "June 2022",
+   "detail": "Learning path of 30 hours 40 minutes: network administration, Cisco systems, technical support and Windows Server.",
+   "image": "assets/certs/network-administrator.webp",
+   "pdf": "assets/certs/network-administrator.pdf"
+  },
+  {
+   "short": "CCNAv7 course",
+   "title": "CCNAv7: Enterprise Networking, Security, and Automation",
+   "issuer": "Cisco Networking Academy",
+   "date": "April 2022",
+   "detail": "OSPF, access control lists, NAT, WAN security, QoS, virtualization and network automation. Completed at ICT Towers, Algeria.",
+   "image": "assets/certs/ccna-ensa-course.webp",
+   "pdf": "assets/certs/ccna-ensa-course.pdf"
+  },
+  {
+   "short": "Cisco letter",
+   "title": "Letter of congratulation, CCNAv7",
+   "issuer": "Cisco Networking Academy",
+   "date": "April 2022",
+   "detail": "Signed by Chuck Robbins, Chairman and CEO of Cisco, for completing the CCNAv7 course.",
+   "image": "assets/certs/ccna-ensa-letter.webp",
+   "pdf": "assets/certs/ccna-ensa-letter.pdf"
+  }
+ ],
+ "projects": [
+  {
+   "side": "red",
+   "unit": "RECON-01",
+   "title": "Web Attack Surface Analyzer",
+   "text": "It automates recon, payload testing and vulnerability chaining. AI agents scan and draft the reports, then I review every finding by hand.",
+   "proof": "70%",
+   "proofText": "less manual recon time",
+   "tools": "Python, Burp Suite, FFUF"
+  },
+  {
+   "side": "red",
+   "unit": "PROBE-01",
+   "title": "SSRF, XSS and LFI testers",
+   "text": "Three tools that look for the classic ways into a web application: making the server fetch what only it can reach, running a script in another user's browser, and reading files that were never meant to be shown.",
+   "proof": "",
+   "proofText": "",
+   "tools": "Python, Nmap, Nuclei, Metasploit, RustScan"
+  },
+  {
+   "side": "red",
+   "unit": "PHISH-01",
+   "title": "Phishing simulation",
+   "text": "Controlled phishing and credential stuffing campaigns in a lab. They show who would click and which controls would have stopped it.",
+   "proof": "",
+   "proofText": "",
+   "tools": "GoPhish, Python, SMTP"
+  },
+  {
+   "side": "blue",
+   "unit": "CORE-1",
+   "title": "Multi-site wireless network",
+   "text": "A client project for SARL EOAT Construction in 2026. I linked its sites with point-to-point wireless, built the LAN, set up Synology storage with access permissions, and added VPN, segmentation and firewall monitoring.",
+   "proof": "",
+   "proofText": "",
+   "tools": "Point-to-point wireless, Synology NAS, SMB, VPN"
+  },
+  {
+   "side": "blue",
+   "unit": "SEG-01",
+   "title": "Network Segmentation AI",
+   "text": "It reads a network's topology and suggests isolation policies, so one compromised machine can't reach all the others.",
+   "proof": "",
+   "proofText": "",
+   "tools": "Python, NetFlow, GNS3, EVE-NG"
+  },
+  {
+   "side": "blue",
+   "unit": "DLP-01",
+   "title": "DLP Detection Engine",
+   "text": "It finds data leaking through malicious routers by comparing content with Rabin fingerprints and measuring entropy. That catches slow leaks an IDS misses.",
+   "proof": "",
+   "proofText": "",
+   "tools": "Python, Wireshark, GNS3, EVE-NG"
+  },
+  {
+   "side": "blue",
+   "unit": "LOG-01",
+   "title": "Log Intelligence Engine",
+   "text": "It correlates logs across systems and scores how far each event drifts from normal.",
+   "proof": "Under 2 s",
+   "proofText": "to flag an anomaly",
+   "tools": "Python, Splunk, QRadar, Snort"
+  },
+  {
+   "side": "blue",
+   "unit": "INTEL-01",
+   "title": "Threat Intel Aggregator",
+   "text": "It pulls indicators from MISP, OTX and VirusTotal, then checks them against live SIEM data.",
+   "proof": "60%",
+   "proofText": "less time spent on triage",
+   "tools": "Python, Elastic, Wazuh, SOAR"
+  }
+ ],
+ "jobs": [
+  {
+   "role": "Network and security consultant",
+   "org": "SARL EOAT Construction, independent project",
+   "dates": "2026",
+   "points": "Linked several sites with point-to-point wireless and deployed the LAN.\nSet up Synology storage, file sharing and access permissions.\nImplemented or assessed VPN, firewall monitoring and segmentation.\nWrote the documentation and handed over the network."
+  },
+  {
+   "role": "Network administrator",
+   "org": "Anderson Logistique",
+   "dates": "March 2023 to July 2025",
+   "points": "Ran and repaired the enterprise network: routing, switching and firewall policies.\nReviewed logs, investigated anomalies and helped fix the cause.\nSupported access control, segmentation and system hardening."
+  },
+  {
+   "role": "IT infrastructure engineer",
+   "org": "SARL EOAT Construction",
+   "dates": "February to August 2021",
+   "points": "Supported Windows Server, patching and availability.\nHelped plan backup and recovery."
+  }
+ ],
+ "education": [
+  {
+   "title": "Telecommunications studies",
+   "place": "University of M'Sila"
+  },
+  {
+   "title": "Baccalaureate, electrical engineering",
+   "place": "Ziri Ben Menad High School"
+  },
+  {
+   "title": "TryHackMe",
+   "place": "Pre-Security and Junior Penetration Tester paths"
+  },
+  {
+   "title": "CCNP Data Center",
+   "place": "Preparing for the exam"
+  }
+ ],
+ "skills": [
+  {
+   "name": "SOC",
+   "list": "Alert triage, SIEM monitoring, log correlation, IOC analysis, threat hunting, root cause analysis, MITRE ATT&CK"
+  },
+  {
+   "name": "Networks",
+   "list": "TCP/IP, VLANs, routing and switching, VPN, DNS, DHCP, Cisco Firepower, NX-OS, GNS3, EVE-NG"
+  },
+  {
+   "name": "Security testing",
+   "list": "OWASP classes, Burp Suite, Caido, Nmap, Wireshark, Metasploit"
+  },
+  {
+   "name": "Platforms",
+   "list": "Snort, Wazuh, Elastic SIEM, Splunk, Microsoft Sentinel, Defender"
+  },
+  {
+   "name": "Systems and code",
+   "list": "Windows Server, Ubuntu, VMware, Hyper-V, Synology, Docker, Ansible, Python, PowerShell, Bash"
+  }
+ ],
+ "challenges": [
+  {
+   "title": "Read the packet",
+   "category": "Forensics, easy",
+   "story": "I captured one request to the file server. The admin says the password is safe because \"it isn't in plain text\".",
+   "data": "0000  47 45 54 20 2f 62 61 63 6b 75 70 20 48 54 54 50  GET /backup HTTP\n0010  2f 31 2e 31 0d 0a 48 6f 73 74 3a 20 31 30 2e 30  /1.1..Host: 10.0\n0020  2e 31 30 30 2e 31 30 0d 0a 41 75 74 68 6f 72 69  .100.10..Authori\n0030  7a 61 74 69 6f 6e 3a 20 42 61 73 69 63 20 59 57  zation: Basic YW\n0040  52 74 61 57 34 36 61 32 39 32 59 58 4a 37 59 6d  RtaW46a292YXJ7Ym\n0050  46 7a 61 57 4e 66 61 58 4e 66 62 6d 39 30 58 32  FzaWNfaXNfbm90X2\n0060  56 75 59 33 4a 35 63 48 52 70 62 32 35 39 0d 0a  VuY3J5cHRpb259..\n0070  0d 0a                                            ..",
+   "file": "",
+   "hint": "HTTP Basic authentication only encodes the login. Join the text after \"Basic\" across the lines, decode it from Base64, and read what comes after \"admin:\".",
+   "hash": "0c5fab78169781fa1a1290e6a0f5e0b3d8eb3a5102b4bb1ff25d7dfd42a1a732"
+  },
+  {
+   "title": "Names in the dark",
+   "category": "Network, medium",
+   "story": "One laptop looked up four odd names. None of them exist, and the sender didn't care.",
+   "data": "09:14:02  10.0.20.31  A  2.63617272795f.cdn-sync.example\n09:14:05  10.0.20.31  A  0.6b6f7661727b.cdn-sync.example\n09:14:08  10.0.20.31  A  3.646174617d.cdn-sync.example\n09:14:11  10.0.20.31  A  1.6e616d65735f.cdn-sync.example",
+   "file": "",
+   "hint": "The first label is a sequence number and the second is hexadecimal. Sort the names 0 to 3, join the second labels and convert from hex to text. This is how DNS exfiltration works.",
+   "hash": "d534e4dc83df5c10dcba05734fbf31b27674cb301cf2f22acc5e4c8bf439a3a6"
+  },
+  {
+   "title": "One byte too few",
+   "category": "Crypto, medium",
+   "story": "The developer wrote their own encryption: XOR, with a very short key. You already know how every flag begins.",
+   "data": "31352c3b282135343f0538232e3f05332905343505313f2327",
+   "file": "",
+   "hint": "XOR the first byte, 0x31, with the letter k, 0x6b. That gives the key, 0x5a. XOR every other byte with the same key.",
+   "hash": "9c2f44eb9cb1d9235cdca22fef92d823eb85279d91100a2f31c06bf3b009d03f"
+  },
+  {
+   "title": "Look closer",
+   "category": "Steganography, medium",
+   "story": "The last flag is inside this pixel portrait of me. The file weighs about 2 KB, and not all of that is pixels.",
+   "data": "",
+   "file": "assets/red.png",
+   "hint": "Save the picture and run strings or exiftool on it. PNG files can carry text chunks, and image viewers rarely show them.",
+   "hash": "6f30f88d1471ab6c16c0beb6ebb9241fa03192754e1c5637d37b91388887d8ba"
+  }
+ ],
+ "posts": [
+  {
+   "title": "Template: walkthrough",
+   "slug": "template-walkthrough",
+   "type": "Walkthrough",
+   "date": "2026-12-28",
+   "draft": true,
+   "summary": "Copy the structure, change the title, then untick Draft.",
+   "image": "",
+   "tags": "",
+   "body": "## The target\n\nName the machine or challenge, where it runs, and its difficulty.\n\n## Recon\n\nWhat you looked at first and what it told you.\n\n```\nnmap -sV 10.10.10.10\n```\n\n## Getting in\n\nThe weakness, why it exists, and how you confirmed it.\n\n## Fixing it\n\nHow a defender would detect and prevent this.\n\n## What I learned\n\n- One lesson\n- Another one"
+  },
+  {
+   "title": "Template: research",
+   "slug": "template-research",
+   "type": "Research",
+   "date": "2026-12-28",
+   "draft": true,
+   "summary": "Copy the structure, change the title, then untick Draft.",
+   "image": "",
+   "tags": "",
+   "body": "## The question\n\nWhat you wanted to find out.\n\n## Method\n\nThe lab, the data and the tools.\n\n## Findings\n\nWhat you measured. Add screenshots or tables here.\n\n## Limits\n\nWhat this does not prove.\n\n## References\n\n- [Source](https://example.com)"
+  },
+  {
+   "title": "Template: article",
+   "slug": "template-article",
+   "type": "Article",
+   "date": "2026-12-28",
+   "draft": true,
+   "summary": "Copy the structure, change the title, then untick Draft.",
+   "image": "",
+   "tags": "",
+   "body": "Open with the point of the article in two sentences.\n\n## First idea\n\nUse **bold**, *italic*, `code` and [links](https://example.com).\n\n> A quote or a note.\n\n## Takeaway\n\nWhat the reader should do next."
+  }
+ ],
+ "labs": [
+  {
+   "title": "SIEM and security monitoring",
+   "area": "SOC",
+   "unit": "LOG-01",
+   "goal": "Take an alert from the first log line to a decision.",
+   "did": "Built security monitoring environments.\nInvestigated the alerts they generated.\nPracticed log correlation, incident triage and threat hunting.",
+   "result": "",
+   "tools": "Wazuh, Elastic SIEM, Snort",
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "Web application penetration testing",
+   "area": "Offensive security",
+   "unit": "WEB-01",
+   "goal": "Find and prove common web vulnerabilities in authorized training environments.",
+   "did": "Tested for SQL injection, XSS, IDOR, SSRF and file inclusion.\nMapped targets and analyzed their traffic.\nValidated the vulnerabilities with Linux security tools.",
+   "result": "",
+   "tools": "Burp Suite, Nmap, Wireshark, Linux",
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "Virtualization and recovery",
+   "area": "Infrastructure",
+   "unit": "FILES-01",
+   "goal": "Bring systems back after a failure.",
+   "did": "Ran Windows and Linux machines on VMware.\nPracticed backup and restoration.\nRehearsed infrastructure recovery procedures.",
+   "result": "",
+   "tools": "VMware, Windows Server, Ubuntu",
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "TryHackMe learning paths",
+   "area": "Offensive security",
+   "unit": "PROBE-01",
+   "goal": "Cover the foundations of penetration testing with hands-on rooms.",
+   "did": "Worked through the Pre-Security path.\nWorked through the Junior Penetration Tester path and its practical labs.",
+   "result": "",
+   "tools": "TryHackMe, Linux",
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "Data center networking",
+   "area": "Networking",
+   "unit": "CORE-1",
+   "goal": "Prepare for the Cisco CCNP Data Center exam.",
+   "did": "Building practical data center skills through study and labs.\nThe certification is still in progress.",
+   "result": "",
+   "tools": "Cisco NX-OS, ACI",
+   "image": "",
+   "link": ""
+  }
+ ],
+ "companies": [
+  {
+   "name": "SARL EOAT Construction",
+   "work": "Multi-site network and security project",
+   "dates": "2026",
+   "text": "I linked the company's sites with point-to-point wireless, built the LAN, set up shared storage with access permissions, and handed over a documented network. I also worked there as an IT infrastructure engineer in 2021.",
+   "quote": "",
+   "person": "",
+   "position": "",
+   "logo": ""
+  },
+  {
+   "name": "Anderson Logistique",
+   "work": "Network administration",
+   "dates": "2023 to 2025",
+   "text": "I ran the enterprise network, managed firewall policies, investigated security events and helped harden the systems.",
+   "quote": "",
+   "person": "",
+   "position": "",
+   "logo": ""
+  }
+ ]
+}
