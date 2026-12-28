@@ -178,12 +178,12 @@
  ],
  "education": [
   {
-   "title": "Telecommunications studies",
-   "place": "University of M'Sila"
-  },
-  {
    "title": "Baccalaureate, electrical ",
    "place": "Ziri Ben Menad High School"
+  },
+  {
+   "title": "Telecommunications studies",
+   "place": "University of M'Sila"
   },
   {
    "title": "TryHackMe",
