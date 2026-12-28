@@ -11,20 +11,20 @@ To see it on your computer, double-click `index.html`, or run `npm run dev` and 
 `npm run build` copies the website into a `dist` folder. It is optional: GitHub Pages can use this folder as it is.
 (That view uses `data/content.js`, a copy of the first content. Changes you publish later show on the website.)
 
-## Admin panel
-Open `your-site/#admin`. It edits posts, certifications, projects, labs, companies and testimonials,
-experience, education, skills, CTF challenges, key numbers and your profile.
+## Editing the site
+The editor is a separate page that the website does not link to. `npm run dev` prints its local address.
 
-- Drafts are not shown on the site, but anyone who reads your public repository can find their text.
+- First sign-in on a browser: paste a GitHub token and choose a password. The token is encrypted with
+  the password and stays in that browser. After that, only the password is needed.
+- Token: GitHub, Settings, Developer settings, Fine-grained tokens. Only this repository, with Contents
+  set to Read and write. Never put it in a file or share it.
+- The editor also works from your computer when its folder is not uploaded. `npm run build` leaves it out.
+- Changes stay in your browser as a draft until you publish. Anyone who reads a public repository can
+  find the text of published drafts.
 - The interactive demos are not in the menu. Visitors reach them by typing `play` in the terminal.
-
-- Changes stay in your browser as a draft until you publish. "Preview the site" shows them only to you.
-- Publishing needs a GitHub token. On GitHub: Settings, Developer settings, Personal access tokens,
-  Fine-grained tokens. Give it access to this repository only, with Contents set to Read and write.
-- The panel has no password because the token is the key. Never put the token in a file or share it.
 - The PDF resume is a separate file: upload a new one under Profile when it changes.
 
 ## Files
-- `data/content.json`: all the text. The admin panel edits this file.
+- `data/content.json`: all the text. The editor changes this file.
 - `index.html`, `style.css`, `main.js`: pages, looks, labs. The SOC alerts and network lab are in `main.js`.
-- `rack.js`: the 3D rack. `admin.js`, `admin.css`: the admin panel.
+- `shared.js`: helpers and the contact form key. `rack.js`: the 3D rack.

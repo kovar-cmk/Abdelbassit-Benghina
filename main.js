@@ -1,14 +1,10 @@
 'use strict';
-/* All text comes from data/content.json, which the admin panel (#admin) edits. */
+/* All text comes from data/content.json. Shared helpers and the contact form key are in shared.js. */
 (async () => {
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// only links that can't run code
-const uploads = {}; // images added to a draft, not yet published
-const url = u => /^upload:/.test(u) ? uploads[u.slice(7)] || '' : /^(https?:|mailto:|#|assets\/|data:image\/|data:application\/pdf)/i.test(String(u || '').trim()) ? esc(String(u).trim()) : '';
 const reveal = el => { if (matchMedia('(max-width:860px)').matches) el.scrollIntoView(); };
-const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 const day = d => { const t = new Date(d + 'T12:00'); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
+const { esc, uploads, url, slug, markdown, FORM, sendMail } = window.Shared;
 const root = document.documentElement;
 
 /* ---------- Content, or the unpublished draft while you preview it ---------- */
@@ -31,29 +27,6 @@ try {
 Object.assign(uploads, C._uploads);
 const P = C.profile;
 $$('[data-t]').forEach(e => e.textContent = P[e.dataset.t] || '');
-
-/* ---------- Small Markdown reader for posts ---------- */
-const inline = s => esc(s).split(/(`[^`]+`)/).map(p => p[0] === '`' && p.length > 2 ? `<code>${p.slice(1, -1)}</code>` : p
-  .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, a, u) => url(u) ? `<img src="${url(u).replace(/&amp;amp;/g, '&amp;')}" alt="${a}" loading="lazy">` : a)
-  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, a, u) => url(u) ? `<a href="${url(u).replace(/&amp;amp;/g, '&amp;')}">${a}</a>` : a)
-  .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>')).join('');
-const markdown = src => {
-  const out = []; let m;
-  const L = String(src || '').replace(/\r/g, '').split('\n');
-  for (let i = 0; i < L.length;) {
-    if (/^```/.test(L[i])) { const b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out.push(`<pre tabindex="0"><code>${esc(b.join('\n'))}</code></pre>`); continue; }
-    if (!L[i].trim()) { i++; continue; }
-    if (m = L[i].match(/^(#{1,3})\s+(.*)/)) { const h = m[1].length > 2 ? 3 : 2; out.push(`<h${h}>${inline(m[2])}</h${h}>`); i++; continue; }
-    const block = (re, tag, wrap) => { const b = []; while (i < L.length && re.test(L[i])) b.push(L[i++].replace(re, '')); out.push(wrap ? `<${tag}>${b.map(x => `<li>${inline(x)}</li>`).join('')}</${tag}>` : `<${tag}>${inline(b.join(' '))}</${tag}>`); };
-    if (/^[-*]\s+/.test(L[i])) { block(/^[-*]\s+/, 'ul', 1); continue; }
-    if (/^\d+\.\s+/.test(L[i])) { block(/^\d+\.\s+/, 'ol', 1); continue; }
-    if (/^>\s?/.test(L[i])) { block(/^>\s?/, 'blockquote'); continue; }
-    const b = []; while (i < L.length && L[i].trim() && !/^(```|#{1,3}\s|[-*]\s|\d+\.\s|>)/.test(L[i])) b.push(L[i++]);
-    if (!b.length) b.push(L[i++]);
-    out.push(`<p>${inline(b.join(' '))}</p>`);
-  }
-  return out.join('');
-};
 
 /* ---------- Pages ---------- */
 const side = () => root.dataset.side, at = () => root.dataset.at;
@@ -106,7 +79,7 @@ const showDone = i => {
 };
 doneList.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { showDone([...doneList.children].indexOf(b)); reveal($('#done')); } });
 
-/* ---------- Companies. A quote appears only when one has been added in the admin panel. ---------- */
+/* ---------- Companies. A quote appears only when one has been added. ---------- */
 $('#company-list').innerHTML = (C.companies || []).map(c => `<article class="${c.quote ? 'has-quote' : ''}"><div>${url(c.logo) ? `<img src="${url(c.logo)}" alt="">` : ''}<h2>${esc(c.name)}</h2><p class="when">${esc(c.dates)}</p></div>
   <div><h3>${esc(c.work)}</h3><p>${esc(c.text)}</p>${c.quote ? `<blockquote><p>${esc(c.quote)}</p><footer>${esc(c.person)}${c.position ? `, ${esc(c.position)}` : ''}</footer></blockquote>` : ''}</div></article>`).join('') || '<p>Nothing here yet.</p>';
 
@@ -150,7 +123,7 @@ home.addEventListener('click', e => {
 
 /* ---------- Router: every menu item is its own page ---------- */
 const ALIAS = { attack: ['red', 0], ctf: ['red', 1], network: ['blue', 0], soc: ['blue', 1] };
-const SHOT = { about: ['hero'], certifications: ['labs', .3], blog: ['end', .3], resume: ['labs', .3], companies: ['end', .2], contact: ['hero'], admin: ['labs', .14] };
+const SHOT = { about: ['hero'], certifications: ['labs', .3], blog: ['end', .3], resume: ['labs', .3], companies: ['end', .2], contact: ['hero'] };
 let first = true;
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home', al = ALIAS[h], post = h.startsWith('post-');
@@ -164,7 +137,6 @@ const route = () => {
   if (v === 'projects') showProject(proj[side()]);
   if (v === 'play') showLab(lab[side()]);
   if (v === 'labs') showDone(done);
-  if (v === 'admin') openAdmin();
   dock(v);
   if (SHOT[v]) Rack.focus(...SHOT[v]);
   Rack.pause(v === 'home');
@@ -173,13 +145,6 @@ const route = () => {
   if (!first && !same && !term.contains(document.activeElement)) { const t = $$(`[data-view="${v}"] h1`).find(x => x.offsetParent); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
   first = false;
 };
-const openAdmin = () => {
-  if ($('#admin-js')) return;
-  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'admin.css'; document.head.append(l);
-  window.Portfolio = { sendMail, form: FORM, live, uploads, markdown, slug, esc, units: Rack.names || [] };
-  const s = document.createElement('script'); s.id = 'admin-js'; s.src = 'admin.js'; document.body.append(s);
-};
-
 /* ---------- Red: get past my SOC ---------- */
 const MOVES = [
   { name: 'Map', at: 'FW-01', t: 'First, learn what the target has online.', opts: [
@@ -410,22 +375,6 @@ copy.addEventListener('click', async () => {
   setTimeout(() => copy.textContent = 'Copy', 2500);
 });
 const form = $('#form'), sent = $('#sent');
-// PASTE YOUR FREE WEB3FORMS KEY between the quotes after web3 (get it at web3forms.com). It is made to be public.
-// A key saved in the admin panel, under Contact form, is used first.
-// Without a key, the older EmailJS codes are used.
-const FORM = { web3: '', service: 'service_nm7kw5h', template: 'template_gm9t8qj', key: '52432ba6-e721-43bd-a6a3-572a0f8b62ce' };
-const sendMail = async (f, name, email, message) => {
-  const web3 = (f.web3 || FORM.web3).trim(), who = web3 ? 'Web3Forms' : 'EmailJS';
-  let r;
-  try {
-    r = await fetch(web3 ? 'https://api.web3forms.com/submit' : 'https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(web3 ? { access_key: web3, subject: `Website message from ${name}`, from_name: name, name, email, message }
-        : { service_id: f.service, template_id: f.template, user_id: f.key, template_params: { from_name: name, from_email: email, reply_to: email, name, email, message } }) });
-  } catch { throw Error(`${who} could not be reached. An ad blocker or the network may be stopping it.`); }
-  const text = await r.text(); let j = {}; try { j = JSON.parse(text); } catch {}
-  if (!r.ok || (web3 && !j.success)) throw Error(`${who} answered ${r.status}: ${(j.message || j.body?.message || text).slice(0, 300)}`);
-  return who;
-};
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const btn = $('.btn', form), [n, m, t] = ['#name', '#email', '#message'].map(x => $(x).value); btn.disabled = true; sent.textContent = 'Sending...';
@@ -452,7 +401,7 @@ const PAGE = {
   resume: () => `My experience, skills and education.${url(P.cv) ? ' You can download it as a PDF.' : ''}`,
   contact: () => `${P.seeking} Write to ${P.email}.`
 };
-const ORDER = Object.keys(PAGE), HIDDEN = ['home', 'play', 'attack', 'ctf', 'network', 'soc', 'admin'];
+const ORDER = Object.keys(PAGE), HIDDEN = ['home', 'play', 'attack', 'ctf', 'network', 'soc'];
 let stop = -1, typing = 0;
 const add = (text, cls) => { const p = document.createElement('p'); p.className = cls; p.textContent = text; out.append(p); follow(); return p; };
 // keep the start of the latest answer in view

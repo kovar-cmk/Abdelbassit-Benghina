@@ -92,15 +92,13 @@ main{position:relative}
 .pick:hover .pill,.pick:focus-visible .pill{transform:rotate(-24deg) scale(1.12)}
 .pick:focus-visible{outline-offset:-10px}
 [data-at=home] header{background:var(--bg)}
-[data-at=home] .swap,[data-at=admin] .term{display:none}
+[data-at=home] .swap{display:none}
 
 /* about and contact */
 .about,.contact{position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgb(var(--bgc)/.84) 24%,transparent 64%)}
 .copy{position:relative;z-index:2;width:min(48vw,820px);display:grid;gap:24px}
 .toon{position:absolute;bottom:0;right:clamp(0px,3vw,60px);height:min(80%,48vw)}
-.toon img{display:block;height:100%;width:auto;image-rendering:pixelated}
-.toon .blink{position:absolute;inset:0;opacity:0;animation:blink 5.2s steps(1) infinite}
-@keyframes blink{0%,96%,100%{opacity:0}97%{opacity:1}}
+.toon img{display:block;height:100%;width:auto}
 .facts{display:flex;flex-wrap:wrap;gap:16px 44px}
 .facts b{display:block;font-size:calc(clamp(48px,5.4vw,88px)*var(--h));color:var(--a);white-space:nowrap}
 #form{display:grid;gap:6px}#form label{font-weight:650}

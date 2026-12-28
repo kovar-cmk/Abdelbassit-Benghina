@@ -249,7 +249,7 @@
    "category": "Steganography, medium",
    "story": "The last flag is inside this pixel portrait of me. The file weighs about 2 KB, and not all of that is pixels.",
    "data": "",
-   "file": "assets/red.png",
+   "file": "assets/pixel-portrait.png",
    "hint": "Save the picture and run strings or exiftool on it. PNG files can carry text chunks, and image viewers rarely show them.",
    "hash": "6f30f88d1471ab6c16c0beb6ebb9241fa03192754e1c5637d37b91388887d8ba"
   }
